@@ -139,7 +139,7 @@ Projeto_Final_CIWB/
 └── docs/                   plano do projeto e identidade visual
 ```
 
-Os scripts são comuns (`<script src>` no fim do `<body>`, sem `import`/`export`) e entram nesta ordem: `cache.js` → `api.js` → `busca.js` → `ui.js` → `layout.js` → script da página, porque cada um usa funções dos anteriores.
+Os scripts são comuns (`<script src>` no fim do `<body>`, sem `import`/`export`). Depois do Bootstrap, entram `cache.js` → `api.js` → `busca.js` → `ui.js` → `layout.js`, e o script da página vem por último, porque usa as funções de todos. A página inicial não carrega o `busca.js`.
 
 ## Como rodar
 
