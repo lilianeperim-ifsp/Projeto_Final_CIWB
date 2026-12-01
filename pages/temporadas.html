@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- pages/temporadas.html: página de temporadas. Esqueleto: Liliane (PR L1). Dono da página: Alexandre. -->
+<!-- pages/temporadas.html: página de temporadas em formato de blog (topo, temporada mais assistida em destaque e grade de pôsteres com a audiência). Esqueleto e visual de blog: Liliane. -->
 <!-- o data-bs-theme="dark" é a reserva para quando o JavaScript não roda; o tema.js sobrescreve -->
 <html lang="pt-BR" data-bs-theme="dark">
 <head>
@@ -19,20 +19,35 @@
         <nav id="menu" class="navbar navbar-expand-lg" aria-label="Menu principal"></nav>
     </header>
 
-    <main class="container py-4">
+    <!-- hover-seta: o hover com seta dos cards (style.css), o mesmo de Personagens e de Episódios -->
+    <main class="container py-4 hover-seta pagina-temporadas">
 
-        <h1>Temporadas</h1>
-
-        <form id="form-busca" role="search">
-            <label for="campo-busca" class="form-label">Buscar temporada pelo nome</label>
-            <input type="search" id="campo-busca" class="form-control" autocomplete="off">
-        </form>
-
-        <p id="mensagem-busca" aria-live="polite"></p>
+        <section class="topo-pagina mb-4" aria-labelledby="titulo-pagina">
+            <p class="meta mb-1">Temporadas</p>
+            <h1 id="titulo-pagina">As oito temporadas</h1>
+            <p class="lead mb-0">Da estreia, em 10/09/2009, ao último episódio, em 10/03/2017. Cada temporada com o pôster, o período, os episódios e a audiência média nos Estados Unidos.</p>
+        </section>
 
         <div id="estado"></div>
 
-        <ul id="lista" class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3 list-unstyled"></ul>
+        <!-- a temporada com a maior audiência média, montada pelo temporadas.js -->
+        <section class="secao-pagina" aria-labelledby="titulo-destaque">
+            <h2 id="titulo-destaque" class="h3 mb-3">Em destaque</h2>
+            <div id="destaque"></div>
+        </section>
+
+        <section class="secao-pagina" aria-labelledby="titulo-todas">
+            <h2 id="titulo-todas" class="h3 mb-3">Todas as temporadas</h2>
+
+            <form id="form-busca" role="search">
+                <label for="campo-busca" class="form-label">Buscar temporada pelo nome</label>
+                <input type="search" id="campo-busca" class="form-control" autocomplete="off">
+            </form>
+
+            <p id="mensagem-busca" aria-live="polite"></p>
+
+            <ul id="lista" class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-3 list-unstyled"></ul>
+        </section>
 
     </main>
 
