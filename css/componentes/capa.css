@@ -1,0 +1,17 @@
+/* css/componentes/capa.css: capa das páginas e crédito das imagens. Veio do style.css (Liliane). */
+
+/* capa (inicial e Personagens): a imagem inteira, sem corte; a proporção vem do width e do height do <img>,
+   e a coluna col-lg-7 fica abaixo da largura do arquivo, então a imagem não é ampliada e não perde nitidez */
+.capa-foto {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--bs-border-radius-lg);
+}
+
+/* crédito embaixo das imagens de fora (TVmaze e Wikimedia Commons, que pede autor e licença) */
+.credito {
+    margin-top: .35rem;
+    color: var(--tvd-texto-secundario);
+    font-size: .75rem;
+}

@@ -2,6 +2,8 @@
 
 Decidida pela dupla em 2026-11-17. Vale para todas as páginas e é a base do `style.css`, do logo e do favicon (PR L1).
 
+> **Desde 2026-12-01**, o `style.css` está dividido em `css/base.css` (a paleta e a tipografia deste documento), `css/componentes/` e `css/paginas/`. Onde este documento diz `style.css`, o CSS está hoje num desses arquivos.
+
 ## Nome do site
 
 **Diários de Mystic Falls**

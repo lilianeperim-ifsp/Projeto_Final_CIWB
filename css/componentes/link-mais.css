@@ -1,0 +1,47 @@
+/* css/componentes/link-mais.css: link "Ver ... →" com o sublinhado animado (posts da inicial e destaques). Veio do style.css (Liliane). */
+
+/* "Ver os personagens →" (posts da inicial) e "Ver perfil →" (destaques de Personagens): o mesmo
+   sublinhado animado do menu, que cresce do centro para os lados no hover e no foco do teclado */
+.post .mais,
+.destaque .mais {
+    position: relative;
+    display: inline-block;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+/* o "Ver perfil →" é um <button> (abre o modal), com cara de link */
+.destaque .mais {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--tvd-link);
+}
+
+.post .mais::after,
+.destaque .mais::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: -.2rem;
+    left: 0;
+    height: 2px;
+    border-radius: 1px;
+    background-color: var(--tvd-link);
+    transform: scaleX(0);
+    transition: transform .25s ease;
+}
+
+.post .mais:hover::after,
+.post .mais:focus-visible::after,
+.destaque .mais:hover::after,
+.destaque .mais:focus-visible::after {
+    transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .post .mais::after,
+    .destaque .mais::after {
+        transition: none;
+    }
+}

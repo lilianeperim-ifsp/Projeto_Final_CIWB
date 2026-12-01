@@ -244,7 +244,7 @@ function montarDetalhesTemporada(temporada){
 
     const poster = criarFotoDetalhe(temporada.image, `Pôster da ${temporada.name}`, temporada.name);
 
-    // o .poster deixa o pôster inteiro em 2:3 no modal, como no card (regra no style.css)
+    // o .poster deixa o pôster inteiro em 2:3 no modal, como no card (regra no css/componentes/modal.css)
     poster.classList.add('poster');
 
     const info = document.createElement('div');

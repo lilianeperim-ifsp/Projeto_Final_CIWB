@@ -1,0 +1,67 @@
+/* css/componentes/navegacao-modal.css: anterior e próximo no rodapé do modal (js/componentes/navegacao-modal.js). Veio do style.css (Liliane). */
+
+/* rodapé com o anterior à esquerda e o próximo à direita */
+.perfil-navegar {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--tvd-borda);
+}
+
+.perfil-navegar button {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--tvd-link);
+    font-weight: 700;
+    text-align: left;
+}
+
+/* o próximo fica sempre à direita, mesmo quando não há anterior (primeiro da lista) */
+.perfil-navegar .perfil-proximo {
+    align-items: flex-end;
+    margin-left: auto;
+    text-align: right;
+}
+
+.perfil-rotulo {
+    color: var(--tvd-texto-secundario);
+    font-size: .75rem;
+    font-weight: 400;
+}
+
+/* nome do anterior/próximo com o mesmo sublinhado animado do menu e dos posts:
+   traço dourado de 2px que cresce do centro para os lados no hover e no foco do teclado */
+.perfil-nome {
+    position: relative;
+    display: inline-block;
+}
+
+.perfil-nome::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: -.2rem;
+    left: 0;
+    height: 2px;
+    border-radius: 1px;
+    background-color: var(--tvd-link);
+    transform: scaleX(0);
+    transition: transform .25s ease;
+}
+
+.perfil-navegar button:hover .perfil-nome::after,
+.perfil-navegar button:focus-visible .perfil-nome::after {
+    transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .perfil-nome::after {
+        transition: none;
+    }
+}

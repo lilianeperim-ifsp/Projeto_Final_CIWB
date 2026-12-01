@@ -1,0 +1,100 @@
+/* css/componentes/personagem.css: etiquetas, rostos e personagens nas fichas (js/componentes/personagem.js). Veio do style.css (Liliane). */
+
+/* etiquetas: as espécies com contorno dourado; a família com fundo vinho, para se diferenciar */
+.etiquetas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .3rem;
+    margin-block: .35rem;
+}
+
+.etiqueta {
+    padding: .05rem .5rem;
+    border: 1px solid var(--tvd-link);
+    border-radius: 50rem;
+    color: var(--tvd-link);
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: .04em;
+    line-height: 1.5;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.etiqueta-familia {
+    border-color: var(--tvd-destaque);
+    background-color: var(--tvd-destaque);
+    color: var(--tvd-texto-destaque);
+}
+
+/* rosto: foto redonda e pequena do personagem, ou as iniciais em vinho (D5) */
+.rosto {
+    flex-shrink: 0;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.rosto-iniciais,
+.rosto-resto {
+    display: grid;
+    place-items: center;
+    font-size: .7rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.rosto-iniciais {
+    background-color: var(--tvd-destaque);
+    color: var(--tvd-texto-destaque);
+    font-family: var(--tvd-fonte-titulo);
+}
+
+.rosto-resto {
+    background-color: var(--tvd-borda);
+    color: var(--tvd-texto);
+}
+
+/* fileira de rostos sobrepostos (cards de Espécies e destaque de Famílias); a borda da cor do card separa um do outro */
+.rostos {
+    display: flex;
+    margin-block: .4rem;
+}
+
+.rostos .rosto {
+    margin-left: -.5rem;
+    border: 2px solid var(--tvd-superficie);
+}
+
+.rostos .rosto:first-child {
+    margin-left: 0;
+}
+
+/* personagem na ficha: o rosto ao lado do nome e das etiquetas */
+.membro {
+    display: flex;
+    gap: .6rem;
+    align-items: center;
+}
+
+.membro .rosto {
+    width: 2.5rem;
+    height: 2.5rem;
+}
+
+.membro-nome {
+    display: block;
+    font-weight: 700;
+}
+
+.membro .etiquetas {
+    margin-block: .2rem 0;
+}
+
+/* grade com os personagens no modal de Espécies e de Famílias */
+.grade-membros {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+    gap: .75rem;
+}

@@ -1,0 +1,7 @@
+/* css/componentes/rodape.css: rodapé (js/componentes/rodape.js). Veio do style.css (Liliane). */
+
+/* rodapé */
+#rodape {
+    border-top: 1px solid var(--tvd-borda);
+    color: var(--tvd-texto-secundario);
+}

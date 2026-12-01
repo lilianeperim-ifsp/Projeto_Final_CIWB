@@ -133,7 +133,10 @@ Projeto_Final_CIWB/
 │   ├── especies.html
 │   └── familias.html
 ├── css/
-│   └── style.css           cores, cards, modal e modo claro/escuro
+│   ├── base.css            paleta claro/escuro, tipografia, foco e botões
+│   ├── componentes/        um arquivo para cada componente do js/componentes/
+│   │                       (menu, rodape, card, modal, ficha, navegacao-modal, personagem...)
+│   └── paginas/            o que é só de uma página (inicio, episodios, temporadas...)
 ├── js/
 │   ├── servicos/           dados e estado fora da tela
 │   │   ├── tema.js         modo claro/escuro (carregado no <head>)
@@ -162,6 +165,8 @@ Projeto_Final_CIWB/
 
 O JavaScript segue a ideia de componentes do React: cada arquivo de `componentes/` cuida de um pedaço da tela, e as páginas juntam esses pedaços. Os scripts continuam comuns (`<script src>` no fim do `<body>`, sem `import`/`export`, como nos exemplos da disciplina), então o site também abre com duplo clique no `index.html`. A ordem dos `<script>` segue as dependências: depois do Bootstrap entram `servicos/`, `utils/` e `componentes/`, e o script da página vem por último, porque usa as funções de todos. A página inicial não carrega o `utils/filtro.js` nem o `componentes/busca.js`.
 
+O CSS segue a mesma divisão. Cada página carrega, depois do Bootstrap, o `base.css`, os arquivos de `css/componentes/` e, por último, o seu arquivo de `css/paginas/` (Personagens não precisa de um). Como as regras de página vêm depois, elas ajustam os componentes sem precisar de seletores mais fortes.
+
 ## Como rodar
 
 Não precisa instalar nada.
@@ -181,6 +186,6 @@ Não precisa instalar nada.
 | Nome | GitHub | Parte principal |
 |---|---|---|
 | Alexandre Santos | [@alexsant22](https://github.com/alexsant22) | tvd-api; cache, acesso à API, busca e componentes compartilhados (`servicos/cache.js`, `servicos/api.js`, `utils/filtro.js` e os componentes de card, modal e busca); páginas de Temporadas, Espécies e Famílias |
-| Liliane Perim | [@lilianeperim-ifsp](https://github.com/lilianeperim-ifsp) | Identidade visual, logo e estilo (`style.css`); menu, rodapé e tema (`componentes/layout.js`, `menu.js`, `rodape.js` e `servicos/tema.js`); página inicial e páginas de Personagens e Episódios; publicação na Vercel |
+| Liliane Perim | [@lilianeperim-ifsp](https://github.com/lilianeperim-ifsp) | Identidade visual, logo e estilo (o CSS de `css/`); menu, rodapé e tema (`componentes/layout.js`, `menu.js`, `rodape.js` e `servicos/tema.js`); página inicial e páginas de Personagens e Episódios; publicação na Vercel |
 
 Cada pessoa trabalha na sua branch (`trabalho/<usuario>`), que vai para a `dev` por pull request com revisão da outra. Depois dos testes na `dev`, ela vai para a `main`, que é a versão publicada.

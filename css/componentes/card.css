@@ -1,0 +1,127 @@
+/* css/componentes/card.css: card de recurso, trecho de duas linhas e o hover com seta (js/componentes/card.js). Veio do style.css (Liliane). */
+
+/* card de recurso: o <button> do componentes/card.js que envolve o .card */
+.card-recurso {
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: var(--bs-card-border-radius);
+    background: none;
+    color: inherit;
+    text-align: start;
+    text-decoration: none;
+}
+
+.card-recurso .card {
+    --tvd-sombra: rgba(42, 26, 20, .14);
+    height: 100%;
+    border-color: transparent;
+    box-shadow: 0 1px 3px var(--tvd-sombra), 0 6px 16px var(--tvd-sombra);
+    transition: box-shadow .15s, transform .15s;
+}
+
+[data-bs-theme="dark"] .card-recurso .card {
+    --tvd-sombra: rgba(0, 0, 0, .5);
+}
+
+.card-recurso:hover .card {
+    transform: translateY(-2px);
+    box-shadow: 0 2px 6px var(--tvd-sombra), 0 12px 28px var(--tvd-sombra);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .card-recurso .card {
+        transition: none;
+        transform: none !important;
+    }
+}
+
+/* foto (img.card-img-top.foto-recurso) e iniciais no card: retrato 4:5 no topo */
+.card-recurso .foto-recurso,
+.card-recurso .iniciais {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: var(--bs-card-inner-border-radius) var(--bs-card-inner-border-radius) 0 0;
+}
+
+.card-recurso .iniciais {
+    font-size: 2.5rem;
+}
+
+/* pôster de temporada: sempre 2:3, ocupando a largura */
+.card-recurso .foto-recurso.poster {
+    aspect-ratio: 2 / 3;
+}
+
+/* trecho da descrição no card: duas linhas, com reticências; a descrição inteira fica no modal */
+.trecho {
+    display: -webkit-box;
+    overflow: hidden;
+    font-size: .875rem;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+
+/* hover dos cards das páginas com .hover-seta no <main> (Personagens e Episódios), como o dos atalhos da inicial:
+   além de subir com a sombra (.card-recurso), a borda e o nome ficam dourados e uma seta entra no canto;
+   vale também para o foco do teclado */
+.hover-seta .card-recurso .card {
+    transition: box-shadow .15s, transform .15s, border-color .2s;
+}
+
+.hover-seta .card-recurso .card-body {
+    position: relative;
+}
+
+/* espaço à direita do nome, para a seta não cobrir nomes compridos */
+.hover-seta .card-recurso .card-title {
+    padding-right: 1.5rem;
+    transition: color .2s;
+}
+
+.hover-seta .card-recurso .card-body::after {
+    content: "→";
+    position: absolute;
+    top: var(--bs-card-spacer-y);
+    right: var(--bs-card-spacer-x);
+    color: var(--tvd-link);
+    font-weight: 700;
+    opacity: 0;
+    transform: translateX(-.5rem);
+    transition: opacity .2s, transform .2s;
+}
+
+.hover-seta .card-recurso:hover .card,
+.hover-seta .card-recurso:focus-visible .card {
+    border-color: var(--tvd-link);
+}
+
+.hover-seta .card-recurso:focus-visible .card {
+    transform: translateY(-2px);
+    box-shadow: 0 2px 6px var(--tvd-sombra), 0 12px 28px var(--tvd-sombra);
+}
+
+.hover-seta .card-recurso:hover .card-title,
+.hover-seta .card-recurso:focus-visible .card-title {
+    color: var(--tvd-link);
+}
+
+.hover-seta .card-recurso:hover .card-body::after,
+.hover-seta .card-recurso:focus-visible .card-body::after {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hover-seta .card-recurso .card,
+    .hover-seta .card-recurso .card-body::after {
+        transition: none;
+    }
+
+    .hover-seta .card-recurso:focus-visible .card {
+        transform: none;
+    }
+}

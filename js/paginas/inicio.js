@@ -128,7 +128,7 @@ function montarMidiaPost(recurso, item){
     const foto = criarFotoDetalhe(item.image, alt, nome);
 
     // a foto é em pé ('vertical'); a cena do episódio é deitada e pequena ('cena')
-    // sem imagem, o que volta são as iniciais, que já têm o tamanho certo no style.css
+    // sem imagem, o que volta são as iniciais, que já têm o tamanho certo no css/paginas/inicio.css
     if (item.image !== null){
         foto.classList.add('post-foto');
         foto.classList.add(formato);

@@ -1,0 +1,46 @@
+/* css/paginas/temporadas.css: só de Temporadas: barra de audiência, lista de episódios no modal e cards. Veio do style.css (Liliane). */
+
+/* barra da audiência média no card de temporada, proporcional à maior média; o valor aparece em texto acima */
+.barra-audiencia {
+    display: block;
+    height: .4rem;
+    margin-top: .35rem;
+    overflow: hidden;
+    border-radius: 50rem;
+    background-color: var(--tvd-borda);
+}
+
+.barra-audiencia span {
+    display: block;
+    height: 100%;
+    background-color: var(--tvd-destaque);
+}
+
+/* lista dos episódios no modal de temporada: duas colunas a partir de 768px */
+@media (min-width: 768px) {
+    .lista-episodios {
+        columns: 2;
+        column-gap: 2rem;
+    }
+}
+
+.lista-episodios li {
+    break-inside: avoid;
+}
+
+/* cards de Temporadas: a seta do .hover-seta desce para a linha da média, à direita, e o título fica sem
+   o espaço dela; no celular, com duas colunas, "Temporada 1" não cabe com esse espaço */
+.pagina-temporadas .card-recurso .card-title {
+    padding-right: 0;
+}
+
+.pagina-temporadas .card-recurso .card-body::after {
+    top: auto;
+    bottom: calc(var(--bs-card-spacer-y) + .75rem);
+}
+
+@media (max-width: 575.98px) {
+    .pagina-temporadas .card-recurso .card-title {
+        font-size: 1rem;
+    }
+}

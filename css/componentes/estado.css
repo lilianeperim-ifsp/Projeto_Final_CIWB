@@ -1,0 +1,6 @@
+/* css/componentes/estado.css: carregando (js/componentes/estado.js). Veio do style.css (Liliane). */
+
+/* spinner de carregamento (role="status") */
+.spinner-border {
+    color: var(--tvd-carregando);
+}
