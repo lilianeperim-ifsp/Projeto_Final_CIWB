@@ -194,8 +194,7 @@ function criarCard(titulo, linhas, imagem, alt, ehPoster){
 
 // ---------- modal de detalhes (RF05) ----------
 
-// conta as aberturas, para um preenchimento atrasado não cair no modal de outro item
-let aberturaModal = 0;
+// se o modal está na tela, para guardar o foco só na primeira abertura
 let modalAberto = false;
 
 // o card que abriu o modal, para devolver o foco a ele quando o modal fechar
@@ -262,8 +261,7 @@ function criarModal(){
 }
 
 
-// abre o modal com o título e o conteúdo; com o modal já aberto, só troca o conteúdo
-// devolve o número da abertura, usado no preencherModal
+// abre o modal com o título e o conteúdo; com o modal já aberto (anterior e próximo), só troca o conteúdo
 function abrirModal(titulo, conteudo){
 
     let modal = document.querySelector('#modal-detalhes');
@@ -283,30 +281,13 @@ function abrirModal(titulo, conteudo){
         focoAntesDoModal = document.activeElement;
     }
 
-    aberturaModal++;
     modalAberto = true;
 
     bootstrap.Modal.getOrCreateInstance(modal).show();
-
-    return aberturaModal;
 }
 
 
-// troca o conteúdo depois que os nomes relacionados chegam
-// se a pessoa fechou o modal ou abriu outro item enquanto carregava, não faz nada
-function preencherModal(abertura, conteudo){
-
-    if (!modalAberto || abertura !== aberturaModal){
-        return;
-    }
-
-    const corpo = document.querySelector('#modal-corpo');
-    corpo.innerHTML = '';
-    corpo.appendChild(conteudo);
-}
-
-
-// aviso de erro dentro do modal, quando os nomes relacionados não chegam
+// aviso de erro no modal ou no destaque, quando uma lista da página (personagens, episódios) não chega
 function criarAvisoErro(mensagem){
 
     const alerta = document.createElement('div');
@@ -357,37 +338,6 @@ function criarDetalhesComFoto(foto, detalhes){
     linha.appendChild(colDetalhes);
 
     return linha;
-}
-
-
-// pares [rótulo, valor] em duas colunas; o valor pode ser um elemento, um texto ou um número
-function criarListaDetalhes(pares){
-
-    const dl = document.createElement('dl');
-    dl.className = 'row mb-0';
-
-    for (let [rotulo, valor] of pares){
-
-        const dt = document.createElement('dt');
-        dt.className = 'col-sm-4';
-        dt.textContent = rotulo;
-
-        const dd = document.createElement('dd');
-        dd.className = 'col-sm-8';
-
-        // só elemento entra com appendChild; número (como o episodeCount) e texto entram como texto
-        if (valor instanceof Node){
-            dd.appendChild(valor);
-        }
-        else{
-            dd.textContent = valor;
-        }
-
-        dl.appendChild(dt);
-        dl.appendChild(dd);
-    }
-
-    return dl;
 }
 
 
@@ -533,7 +483,7 @@ function criarMapaDeNomes(lista){
 
 
 // os itens da lista cujas URLs estão em urls, na ordem das urls
-// é a busca do buscarRelacionados, para quando a lista inteira já está na memória
+// (os membros de uma família, por exemplo); a lista inteira já está na memória, então não há requisição
 function filtrarPorUrls(lista, urls){
 
     const encontrados = [];
@@ -656,10 +606,17 @@ function criarItemPersonagem(personagem, etiquetas){
 
 // ---------- formatação ----------
 
-// 4.91 → '4,91 milhões'; o replace troca o ponto decimal pela vírgula
+// 4.91 → '4,91 milhões' e 1.4 → '1,4 milhão'; o replace troca o ponto decimal pela vírgula
+// abaixo de 2, o certo é 'milhão', no singular
 function formatarAudiencia(milhoes){
 
-    return `${String(milhoes).replace('.', ',')} milhões`;
+    let unidade = 'milhões';
+
+    if (milhoes < 2){
+        unidade = 'milhão';
+    }
+
+    return `${String(milhoes).replace('.', ',')} ${unidade}`;
 }
 
 
