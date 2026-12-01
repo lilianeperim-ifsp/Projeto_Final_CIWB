@@ -1,4 +1,4 @@
-// js/cache.js: leitura e gravação no localStorage com JSON (RN01 e RN02). Dono: Alexandre (PR A1).
+// js/servicos/cache.js: leitura e gravação no localStorage com JSON (RN01 e RN02). Dono: Alexandre (PR A1).
 // a chave de cada item é a URL exata da requisição à tvd-api
 
 // início das chaves que pertencem ao cache da API

@@ -124,11 +124,11 @@ function montarMidiaPost(recurso, item){
         formato = 'cena';
     }
 
-    // o criarFotoDetalhe do ui.js já troca a foto pelas iniciais quando ela falta ou não carrega (D5)
+    // o criarFotoDetalhe do componentes/ficha.js já troca a foto pelas iniciais quando ela falta ou não carrega (D5)
     const foto = criarFotoDetalhe(item.image, alt, nome);
 
     // a foto é em pé ('vertical'); a cena do episódio é deitada e pequena ('cena')
-    // sem imagem, o que volta são as iniciais, que já têm o tamanho certo no style.css
+    // sem imagem, o que volta são as iniciais, que já têm o tamanho certo no css/paginas/inicio.css
     if (item.image !== null){
         foto.classList.add('post-foto');
         foto.classList.add(formato);
@@ -162,7 +162,7 @@ function montarFaixaTemporadas(temporadas){
         nome.textContent = temporada.name;
 
         // período e episódios em linhas separadas, porque o pôster da faixa é estreito;
-        // formatarPeriodoTemporada e textoEpisodiosTemporada são do ui.js, as mesmas do card de Temporadas,
+        // formatarPeriodoTemporada e textoEpisodiosTemporada são do utils/formatar.js, as mesmas do card de Temporadas,
         // que junta os dois numa linha só ('2009–2010 · 22 episódios')
         const periodo = document.createElement('span');
         periodo.className = 'faixa-dados';

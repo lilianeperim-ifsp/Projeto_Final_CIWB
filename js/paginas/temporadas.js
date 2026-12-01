@@ -219,7 +219,7 @@ function criarBarraAudiencia(media){
 
 
 // card com o pôster 2:3: nome, período, número de episódios e a média com a barra (RF04)
-// formatarPeriodoTemporada e textoEpisodiosTemporada vêm do ui.js, as mesmas da faixa da inicial
+// formatarPeriodoTemporada e textoEpisodiosTemporada vêm do utils/formatar.js, as mesmas da faixa da inicial
 function montarCardTemporada(temporada){
 
     const linhas = [
@@ -244,7 +244,7 @@ function montarDetalhesTemporada(temporada){
 
     const poster = criarFotoDetalhe(temporada.image, `Pôster da ${temporada.name}`, temporada.name);
 
-    // o .poster deixa o pôster inteiro em 2:3 no modal, como no card (regra no style.css)
+    // o .poster deixa o pôster inteiro em 2:3 no modal, como no card (regra no css/componentes/modal.css)
     poster.classList.add('poster');
 
     const info = document.createElement('div');

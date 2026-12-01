@@ -1,0 +1,61 @@
+/* css/paginas/episodios.css: só de Episódios: cards com a cena, destaque do episódio e filtro por temporada. Veio do style.css (Liliane). */
+
+/* cards com a cena em paisagem (25:14, o formato das cenas da API), no lugar do retrato 4:5 */
+.pagina-episodios .card-recurso .foto-recurso,
+.pagina-episodios .card-recurso .iniciais {
+    aspect-ratio: 25 / 14;
+}
+
+.pagina-episodios .card-recurso .iniciais {
+    font-size: 1.75rem;
+}
+
+/* destaque do episódio: a cena até 375px (a da API tem 250px, maior fica borrada) e o texto ao lado */
+.destaque-episodio {
+    display: grid;
+    grid-template-columns: minmax(0, 375px) minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: center;
+    padding: 1.25rem;
+}
+
+.destaque-episodio .foto-detalhe,
+.destaque-episodio .iniciais {
+    width: 100%;
+    aspect-ratio: 25 / 14;
+    font-size: 2.5rem;
+}
+
+@media (max-width: 767.98px) {
+    .destaque-episodio {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* filtro por temporada: pílulas; a ativa fica em vinho com o texto claro */
+.filtro {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem;
+}
+
+.filtro-pilula {
+    padding: .3rem .85rem;
+    border: 1px solid var(--tvd-borda);
+    border-radius: 50rem;
+    background-color: var(--tvd-superficie);
+    color: var(--tvd-texto);
+    font-size: .875rem;
+    transition: border-color .2s, background-color .2s;
+}
+
+.filtro-pilula:hover {
+    border-color: var(--tvd-link);
+}
+
+.filtro-pilula.ativa {
+    border-color: var(--tvd-destaque);
+    background-color: var(--tvd-destaque);
+    color: var(--tvd-texto-destaque);
+    font-weight: 700;
+}

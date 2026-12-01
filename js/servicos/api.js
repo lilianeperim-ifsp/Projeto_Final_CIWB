@@ -1,4 +1,4 @@
-// js/api.js: acesso à tvd-api, único fetch do projeto (RF03, RN02 e RNF04). Dono: Alexandre (PR A1).
+// js/servicos/api.js: acesso à tvd-api, único fetch do projeto (RF03, RN02 e RNF04). Dono: Alexandre (PR A1).
 // usa lerCache e salvarCache do cache.js, que é carregado antes
 
 const URL_API = 'https://tvd-api.vercel.app/api';
