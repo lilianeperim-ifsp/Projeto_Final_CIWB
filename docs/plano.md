@@ -223,7 +223,7 @@ Cards em grade Bootstrap (`row-cols-1 row-cols-sm-2 row-cols-lg-4`); cada card �
 | Recurso | Card |
 |---|---|
 | Personagens | foto (ou iniciais), nome, ator |
-| Episódios | título, "Temporada 1 · Episódio 1", data de exibição. Sem imagem (D6), e a temporada vem de `buscarTodos('seasons')` |
+| Episódios | cena (ou iniciais do título), título, "Temporada 1 · Episódio 1", data de exibição e duas linhas do resumo (D6). A temporada vem de `buscarTodos('seasons')` |
 | Temporadas | pôster, nome, período ("2009–2010"), nº de episódios |
 | Espécies | nome, nº de personagens (`characters.length`) |
 | Famílias | nome, selo "Fundadora" quando `founding`, nº de personagens |
@@ -548,7 +548,7 @@ Pelo navegador: `https://github.com/lilianeperim-ifsp/Projeto_Final_CIWB/compare
 | D3 | `<script>` comum, sem módulos | Aprovada |
 | D4 | Botão "Limpar dados salvos" no rodapé | Aprovada |
 | D5 | Sem foto → iniciais | **Aprovada.** A regra é por item (`image` preenchido → foto; `null` → iniciais), sem depender de quantos estão sem foto. Em 25/11: foto que não carrega também vira iniciais (`onerror`), porque a tvd-api passou a ter foto para todos, uma delas fora do TVmaze. |
-| D6 | Sem imagem nos cards de episódio | Aprovada |
+| D6 | Imagem nos cards de episódio | **Revista em 28/11.** Antes os cards de episódio não tinham imagem. Com o visual de blog (PR #23), eles passaram a mostrar a cena do episódio (`image`), com `loading="lazy"`; sem cena, o `criarCard` mostra as iniciais do título (D5). A opção de manter os cards sem imagem foi descartada. |
 | D7 | Nome do site e cores | **Fechada em 17/11 pela dupla:** nome "Diários de Mystic Falls", paleta "Grimório" (vinho com dourado, um vinho mais claro no modo escuro), com modo claro e modo escuro. A primeira visita segue o tema do sistema; o botão no menu troca e salva a escolha (`js/tema.js`, no `<head>`). Detalhes em `docs/identidade-visual.md`. |
 | D8 | Quem faz os compartilhados | **Dividido:** Alexandre faz `cache.js`, `api.js`, `busca.js`, `ui.js` e Espécies; Liliane faz os HTMLs, `layout.js`, `style.css`, `img/`, `index.html` e `inicio.js`. Um dono por arquivo (seção 7). |
 | D9 | Seção "Contexto" no `CLAUDE.md` | **Aprovada**; texto na seção 1b |
