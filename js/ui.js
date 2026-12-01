@@ -512,7 +512,156 @@ function criarBotaoNavegarModal(alvo, direcao, textoDoItem, abrirItem){
 }
 
 
+// ---------- personagens nas fichas (Personagens, Espécies e Famílias) ----------
+
+// lista da API → objeto URL → nome ('https://tvd-api.vercel.app/api/species/2' → 'Vampiro');
+// lista null (a API não respondeu) → null
+function criarMapaDeNomes(lista){
+
+    if (lista === null){
+        return null;
+    }
+
+    const mapa = {};
+
+    for (let item of lista){
+        mapa[item.url] = item.name;
+    }
+
+    return mapa;
+}
+
+
+// os itens da lista cujas URLs estão em urls, na ordem das urls
+// é a busca do buscarRelacionados, para quando a lista inteira já está na memória
+function filtrarPorUrls(lista, urls){
+
+    const encontrados = [];
+
+    for (let url of urls){
+
+        for (let item of lista){
+
+            if (item.url === url){
+                encontrados.push(item);
+                break;
+            }
+        }
+    }
+
+    return encontrados;
+}
+
+
+// etiquetas com contorno dourado: ['Humano', 'Vampiro'] → <span class="etiquetas">…</span>
+function criarEtiquetas(nomes){
+
+    const caixa = document.createElement('span');
+    caixa.className = 'etiquetas';
+
+    for (let nome of nomes){
+
+        const etiqueta = document.createElement('span');
+        etiqueta.className = 'etiqueta';
+        etiqueta.textContent = nome;
+        caixa.appendChild(etiqueta);
+    }
+
+    return caixa;
+}
+
+
+// foto redonda e pequena do personagem, ou as iniciais quando ele não tem foto (D5)
+// fica sempre ao lado do nome, então é só decoração para o leitor de tela (alt vazio e aria-hidden)
+function criarRosto(personagem){
+
+    if (personagem.image === null){
+        return criarRostoIniciais(personagem.name);
+    }
+
+    const img = document.createElement('img');
+    img.className = 'rosto';
+    img.src = personagem.image;
+    img.alt = '';
+    img.loading = 'lazy';
+
+    img.onerror = function(){
+        img.parentNode.replaceChild(criarRostoIniciais(personagem.name), img);
+    };
+
+    return img;
+}
+
+
+// as iniciais do criarIniciais, sem o role="img": o nome já aparece do lado
+function criarRostoIniciais(nome){
+
+    const iniciais = criarIniciais(nome);
+
+    iniciais.className = 'rosto rosto-iniciais';
+    iniciais.removeAttribute('role');
+    iniciais.removeAttribute('aria-label');
+    iniciais.setAttribute('aria-hidden', 'true');
+
+    return iniciais;
+}
+
+
+// até maximo rostos sobrepostos e um '+N' com o resto; o número de personagens aparece em texto ao lado
+function criarFileiraRostos(personagens, maximo){
+
+    const fileira = document.createElement('span');
+    fileira.className = 'rostos';
+    fileira.setAttribute('aria-hidden', 'true');
+
+    for (let personagem of personagens.slice(0, maximo)){
+        fileira.appendChild(criarRosto(personagem));
+    }
+
+    if (personagens.length > maximo){
+
+        const resto = document.createElement('span');
+        resto.className = 'rosto rosto-resto';
+        resto.textContent = `+${personagens.length - maximo}`;
+        fileira.appendChild(resto);
+    }
+
+    return fileira;
+}
+
+
+// personagem na ficha do modal: o rosto, o nome e as etiquetas (espécies, por exemplo)
+function criarItemPersonagem(personagem, etiquetas){
+
+    const item = document.createElement('div');
+    item.className = 'membro';
+
+    const texto = document.createElement('div');
+
+    const nome = document.createElement('span');
+    nome.className = 'membro-nome';
+    nome.textContent = personagem.name;
+    texto.appendChild(nome);
+
+    if (etiquetas.length > 0){
+        texto.appendChild(criarEtiquetas(etiquetas));
+    }
+
+    item.appendChild(criarRosto(personagem));
+    item.appendChild(texto);
+
+    return item;
+}
+
+
 // ---------- formatação ----------
+
+// 4.91 → '4,91 milhões'; o replace troca o ponto decimal pela vírgula
+function formatarAudiencia(milhoes){
+
+    return `${String(milhoes).replace('.', ',')} milhões`;
+}
+
 
 // '2009-09-10' → '10/09/2009' só com split, sem new Date('2009-09-10'),
 // que lê o texto como UTC e, no fuso do Brasil, mostraria 09/09
