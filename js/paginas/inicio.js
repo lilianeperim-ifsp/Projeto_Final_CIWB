@@ -1,6 +1,7 @@
 // js/paginas/inicio.js: página inicial em formato de blog. Dona: Liliane (PRs L1 e L2).
 // atalhos com a contagem de cada recurso, vinda do count da primeira página (D1),
-// e as imagens dos posts que vêm da tvd-api (cena do Pilot, pôster da Temporada 1 e foto da Elena)
+// as imagens dos posts que vêm da tvd-api (cena do Pilot e foto da Elena)
+// e a faixa com os pôsteres das oito temporadas, no post de Temporadas
 
 // recursos da tvd-api, na ordem do menu; o arquivo é relativo à raiz do site
 const ATALHOS = [
@@ -28,6 +29,8 @@ window.onload = async function(){
 
         lista.appendChild(li);
     }
+
+    configurarSetasFaixa();
 
     mostrarCarregando('Carregando contagens…');
 
@@ -58,6 +61,11 @@ window.onload = async function(){
 
             // o primeiro item da página ilustra o post do recurso, quando ele tem imagem da API
             montarMidiaPost(ATALHOS[i].recurso, jsonPagina.results[0]);
+
+            // as oito temporadas vêm todas nesta resposta; viram a faixa do post, sem requisição nova (RN02)
+            if (ATALHOS[i].recurso === 'seasons'){
+                montarFaixaTemporadas(jsonPagina.results);
+            }
         }
     }
 
@@ -95,12 +103,13 @@ function criarAtalho(atalho){
 
 
 // coloca a imagem do primeiro item no <figure id="midia-recurso"> do post
-// characters → foto da Elena (post de Espécies), episodes → cena do Pilot, seasons → pôster da Temporada 1
+// characters → foto da Elena (post de Espécies), episodes → cena do Pilot
 function montarMidiaPost(recurso, item){
 
     const figura = document.querySelector(`#midia-${recurso}`);
 
-    // espécies e famílias não têm imagem na API, e os posts delas usam fotos fixas no HTML
+    // espécies e famílias não têm imagem na API, e os posts delas usam fotos fixas no HTML;
+    // o post de Temporadas também não tem figura, porque mostra a faixa (montarFaixaTemporadas)
     if (figura === null || item === undefined){
         return;
     }
@@ -114,14 +123,11 @@ function montarMidiaPost(recurso, item){
         alt = `Cena do episódio ${item.title}`;
         formato = 'cena';
     }
-    else if (recurso === 'seasons'){
-        alt = `Pôster da ${item.name}`;
-    }
 
     // o criarFotoDetalhe do ui.js já troca a foto pelas iniciais quando ela falta ou não carrega (D5)
     const foto = criarFotoDetalhe(item.image, alt, nome);
 
-    // foto e pôster são em pé ('vertical'); a cena do episódio é deitada e pequena ('cena')
+    // a foto é em pé ('vertical'); a cena do episódio é deitada e pequena ('cena')
     // sem imagem, o que volta são as iniciais, que já têm o tamanho certo no style.css
     if (item.image !== null){
         foto.classList.add('post-foto');
@@ -130,4 +136,81 @@ function montarMidiaPost(recurso, item){
 
     figura.innerHTML = '';
     figura.appendChild(foto);
+}
+
+
+// faixa do post de Temporadas: um pôster por temporada, com o nome, o período e o número de episódios;
+// cada pôster leva para a página de Temporadas
+function montarFaixaTemporadas(temporadas){
+
+    const faixa = document.querySelector('#faixa-temporadas');
+
+    faixa.innerHTML = '';
+
+    for (let temporada of temporadas){
+
+        const link = document.createElement('a');
+        link.className = 'faixa-item';
+        link.href = 'pages/temporadas.html';
+
+        // pôster ou, se faltar ou não carregar, as iniciais (D5)
+        const poster = criarFotoDetalhe(temporada.image, `Pôster da ${temporada.name}`, temporada.name);
+
+        const nome = document.createElement('span');
+        nome.className = 'faixa-nome';
+        nome.textContent = temporada.name;
+
+        // período e episódios em linhas separadas, como no card de Temporadas;
+        // formatarPeriodoTemporada e textoEpisodiosTemporada são do ui.js, as mesmas funções do card
+        const periodo = document.createElement('span');
+        periodo.className = 'faixa-dados';
+        periodo.textContent = formatarPeriodoTemporada(temporada.premiereDate, temporada.endDate);
+
+        const episodios = document.createElement('span');
+        episodios.className = 'faixa-dados';
+        episodios.textContent = textoEpisodiosTemporada(temporada.episodeCount);
+
+        link.appendChild(poster);
+        link.appendChild(nome);
+        link.appendChild(periodo);
+        link.appendChild(episodios);
+
+        const li = document.createElement('li');
+        li.appendChild(link);
+
+        faixa.appendChild(li);
+    }
+
+    atualizarSetasFaixa();
+}
+
+
+// as setas rolam a faixa a largura visível; no celular, o dedo já basta
+// a rolagem suave vem do CSS (scroll-behavior), que a desliga quando o sistema pede menos movimento
+function configurarSetasFaixa(){
+
+    const faixa = document.querySelector('#faixa-temporadas');
+
+    document.querySelector('#faixa-anterior').onclick = function(){
+        faixa.scrollBy({ left: -faixa.clientWidth });
+    };
+
+    document.querySelector('#faixa-proxima').onclick = function(){
+        faixa.scrollBy({ left: faixa.clientWidth });
+    };
+
+    // a seta fica desligada quando não há mais para onde rolar daquele lado
+    faixa.onscroll = atualizarSetasFaixa;
+    window.onresize = atualizarSetasFaixa;
+}
+
+
+// desliga a seta do começo quando a faixa está no início, e a do fim quando chegou ao último pôster;
+// a folga de 2px cobre o arredondamento da rolagem em telas com zoom
+function atualizarSetasFaixa(){
+
+    const faixa = document.querySelector('#faixa-temporadas');
+
+    document.querySelector('#faixa-anterior').disabled = faixa.scrollLeft <= 2;
+    document.querySelector('#faixa-proxima').disabled = faixa.scrollLeft + faixa.clientWidth >= faixa.scrollWidth - 2;
 }
