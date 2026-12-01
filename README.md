@@ -39,7 +39,7 @@ Os desafios do enunciado continuam os mesmos: buscar todas as páginas (RF03), r
 - **Cards com o resumo:** foto (ou pôster), nome e um ou dois dados de cada item.
 - **Modal com todos os dados** ao clicar num card, com as relações em nomes ("Humano, Doppelgänger, Vampiro" em vez de URLs).
 - **Busca por nome enquanto se digita**, sem diferenciar maiúsculas nem acentos ("elena" acha "Elena", "hibrido" acha "Híbrido"), com aviso quando nada é encontrado.
-- **Cache no `localStorage`:** depois da primeira visita, as páginas abrem sem nenhuma requisição à API. O botão **Limpar dados salvos**, no rodapé, apaga esse cache.
+- **Cache no `localStorage`:** depois da primeira visita, as páginas abrem sem nenhuma requisição à API. Cada resposta vale por 24 horas. Depois disso, o site busca de novo, para receber o que mudou na API. O botão **Limpar dados salvos**, no rodapé, apaga esse cache.
 - **Modo claro e modo escuro:** a primeira visita segue o tema do sistema, e o botão no menu troca e guarda a escolha.
 - **Aviso de erro** com o botão "Tentar novamente" quando a API não responde.
 - Quando a foto de um personagem não existe ou não carrega, aparecem as **iniciais** do nome no lugar dela.
@@ -69,8 +69,8 @@ Os desafios do enunciado continuam os mesmos: buscar todas as páginas (RF03), r
 Só o `js/api.js` chama `fetch`. Toda requisição passa por `buscarComCache(url)`:
 
 1. procura a URL no `localStorage` (a chave é a própria URL);
-2. se achar, devolve o JSON guardado, sem ir à API (RN02);
-3. se não achar, faz o `fetch`, guarda a resposta com `JSON.stringify` (RN01) e devolve os dados;
+2. se achar uma resposta guardada há menos de 24 horas, devolve o JSON guardado, sem ir à API (RN02);
+3. se não achar, ou se a resposta guardada tiver mais de 24 horas, faz o `fetch`, guarda a resposta com `JSON.stringify` junto com a data (RN01) e devolve os dados. A validade faz o site receber o que mudou na API, como fotos novas;
 4. se a API não responder, devolve `null`, e a página mostra o aviso de erro.
 
 `buscarTodos(recurso)` chama `buscarComCache` página por página, seguindo o campo `next` até ele vir `null` (RF03). Como cada página da API fica guardada separadamente, a página inicial e as páginas de recurso aproveitam o mesmo cache: abrir Episódios na primeira vez faz 18 requisições de episódios e 1 de temporadas, e recarregar não faz nenhuma.
