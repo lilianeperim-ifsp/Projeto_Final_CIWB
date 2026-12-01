@@ -161,8 +161,9 @@ function montarFaixaTemporadas(temporadas){
         nome.className = 'faixa-nome';
         nome.textContent = temporada.name;
 
-        // período e episódios em linhas separadas, como no card de Temporadas;
-        // formatarPeriodoTemporada e textoEpisodiosTemporada são do ui.js, as mesmas funções do card
+        // período e episódios em linhas separadas, porque o pôster da faixa é estreito;
+        // formatarPeriodoTemporada e textoEpisodiosTemporada são do ui.js, as mesmas do card de Temporadas,
+        // que junta os dois numa linha só ('2009–2010 · 22 episódios')
         const periodo = document.createElement('span');
         periodo.className = 'faixa-dados';
         periodo.textContent = formatarPeriodoTemporada(temporada.premiereDate, temporada.endDate);
