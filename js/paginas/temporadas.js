@@ -36,42 +36,6 @@ function mostrarTemporadas(lista){
 }
 
 
-// '2009-09-10' e '2010-05-13' → '2009–2010'; se começa e termina no mesmo ano, só '2009'
-function formatarPeriodoTemporada(inicio, fim){
-
-    if (!inicio){
-        return 'Período não informado';
-    }
-
-    const anoInicio = inicio.split('-')[0];
-
-    if (!fim){
-        return anoInicio;
-    }
-
-    const anoFim = fim.split('-')[0];
-
-    if (anoInicio === anoFim){
-        return anoInicio;
-    }
-    else{
-        return `${anoInicio}–${anoFim}`;
-    }
-}
-
-
-// '22 episódios', ou '1 episódio'
-function textoEpisodiosTemporada(quantidade){
-
-    if (quantidade === 1){
-        return '1 episódio';
-    }
-    else{
-        return `${quantidade} episódios`;
-    }
-}
-
-
 // card com o pôster 2:3: nome, período e número de episódios
 function montarCardTemporada(temporada){
 
