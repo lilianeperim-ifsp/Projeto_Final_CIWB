@@ -4,9 +4,9 @@
 // início das chaves que pertencem ao cache da API
 const PREFIXO_CACHE = 'https://tvd-api.vercel.app/api';
 
-// por quanto tempo uma resposta guardada vale: 24 horas, em milissegundos
-// depois disso, a página busca de novo na API, para receber os dados que mudaram (como fotos novas)
-const VALIDADE_CACHE = 24 * 60 * 60 * 1000;
+// versão do cache: troque o número quando os dados da API mudarem (como as fotos novas de 24/11);
+// respostas guardadas com outra versão contam como ausentes, e a página busca de novo na API
+const VERSAO_CACHE = 2;
 
 
 function lerCache(chave){
@@ -19,16 +19,13 @@ function lerCache(chave){
 
         const registro = JSON.parse(localStorage.getItem(chave));
 
-        // sem registro, ou no formato antigo (sem a data, de antes da validade): busca de novo
-        if (registro === null || registro.salvoEm === undefined){
+        // sem registro, de outra versão ou no formato antigo (sem a versão): busca de novo,
+        // e o salvarCache grava por cima com a versão atual
+        if (registro === null || registro.versao !== VERSAO_CACHE){
             return null;
         }
 
-        // vencido: busca de novo, e o salvarCache grava por cima com a data nova
-        if (Date.now() - registro.salvoEm > VALIDADE_CACHE){
-            return null;
-        }
-
+        // da versão atual: vale sem prazo, sem consultar a API (RN02)
         return registro.dados;
     }
     catch (erro){
@@ -40,9 +37,9 @@ function lerCache(chave){
 
 function salvarCache(chave, dados){
 
-    // guarda os dados junto com o momento em que chegaram, para o lerCache saber se ainda valem
+    // guarda os dados junto com a versão do cache, para o lerCache saber se ainda valem
     const registro = {
-        salvoEm: Date.now(),
+        versao: VERSAO_CACHE,
         dados: dados
     };
 
