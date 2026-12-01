@@ -332,6 +332,9 @@ html {
     --bs-btn-active-color: var(--tvd-superficie);
     --bs-btn-active-bg: var(--tvd-link);
     --bs-btn-active-border-color: var(--tvd-link);
+    /* desligado (as setas da faixa nas pontas, com aria-disabled): o dourado com a transparência do Bootstrap, em vez do azul */
+    --bs-btn-disabled-color: var(--tvd-link);
+    --bs-btn-disabled-border-color: var(--tvd-link);
 }
 
 /* spinner de carregamento (role="status") */
@@ -682,6 +685,117 @@ html {
 @media (prefers-reduced-motion: reduce) {
     .post .mais::after,
     .destaque .mais::after {
+        transition: none;
+    }
+}
+
+/* post de Temporadas com a faixa: o texto em cima; as setas embaixo dele no celular
+   e à direita a partir de 768px. O min-width: 0 impede o post, que é item do grid do .feed,
+   de crescer até caber a faixa inteira: assim quem rola é a faixa, e não a página */
+.post-faixa {
+    min-width: 0;
+}
+
+.post-faixa-cab {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.post-faixa-cab p {
+    max-width: 65ch;
+}
+
+.faixa-setas {
+    display: flex;
+    gap: .5rem;
+}
+
+/* seta na ponta da faixa: aria-disabled em vez de disabled, para o foco do teclado continuar no botão.
+   Fica com a cara do botão desligado do Bootstrap, e o hover não muda a cor */
+.faixa-setas .btn[aria-disabled="true"] {
+    color: var(--bs-btn-disabled-color);
+    background-color: var(--bs-btn-disabled-bg);
+    border-color: var(--bs-btn-disabled-border-color);
+    opacity: var(--bs-btn-disabled-opacity);
+    cursor: default;
+}
+
+@media (min-width: 768px) {
+    .post-faixa-cab {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: flex-end;
+    }
+}
+
+/* faixa: rola para os lados e para no começo de cada pôster; no celular, rola com o dedo.
+   O espaço em volta deixa o anel de foco do teclado aparecer inteiro, e o de baixo afasta a barra de rolagem;
+   o scroll-padding faz o encaixe contar esse espaço, para a faixa começar com a rolagem em 0 */
+.faixa {
+    display: flex;
+    gap: 1rem;
+    padding: .25rem .25rem .75rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 .25rem;
+    scroll-behavior: smooth;
+    scrollbar-color: var(--tvd-borda) transparent;
+}
+
+.faixa li {
+    flex: 0 0 10rem;
+    scroll-snap-align: start;
+}
+
+/* cada pôster é um link para Temporadas; no hover e no foco, a borda fica dourada como nos atalhos */
+.faixa-item {
+    display: flex;
+    flex-direction: column;
+    gap: .25rem;
+    height: 100%;
+    padding: .5rem;
+    border: 1px solid transparent;
+    border-radius: var(--bs-border-radius-lg);
+    color: var(--tvd-texto);
+    text-decoration: none;
+    transition: border-color .2s, background-color .2s;
+}
+
+.faixa-item:hover,
+.faixa-item:focus-visible {
+    border-color: var(--tvd-link);
+    background-color: var(--tvd-superficie);
+    color: var(--tvd-texto);
+}
+
+/* pôster em 2:3, como no card de Temporadas; sem pôster, as iniciais ocupam o mesmo espaço (D5) */
+.faixa .foto-detalhe,
+.faixa .iniciais {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    border-radius: var(--bs-border-radius);
+    font-size: 2rem;
+}
+
+.faixa-nome {
+    font-family: var(--tvd-fonte-titulo);
+    font-weight: 700;
+}
+
+.faixa-dados {
+    color: var(--tvd-texto-secundario);
+    font-size: .85rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .faixa {
+        scroll-behavior: auto;
+    }
+
+    .faixa-item {
         transition: none;
     }
 }
