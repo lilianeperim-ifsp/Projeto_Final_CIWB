@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- pages/familias.html: página de famílias. Esqueleto: Liliane (PR L1). Dono da página: Alexandre. -->
+<!-- pages/familias.html: página de famílias em formato de blog (topo, maior família em destaque e grade de brasões). Esqueleto e visual de blog: Liliane. -->
 <!-- o data-bs-theme="dark" é a reserva para quando o JavaScript não roda; o tema.js sobrescreve -->
 <html lang="pt-BR" data-bs-theme="dark">
 <head>
@@ -19,20 +19,36 @@
         <nav id="menu" class="navbar navbar-expand-lg" aria-label="Menu principal"></nav>
     </header>
 
-    <main class="container py-4">
+    <!-- hover-seta: o hover com seta dos cards (style.css), o mesmo de Personagens e de Episódios;
+         pagina-familias: o brasão em cima e o texto centralizado nos cards -->
+    <main class="container py-4 hover-seta pagina-familias">
 
-        <h1>Famílias</h1>
-
-        <form id="form-busca" role="search">
-            <label for="campo-busca" class="form-label">Buscar família pelo nome</label>
-            <input type="search" id="campo-busca" class="form-control" autocomplete="off">
-        </form>
-
-        <p id="mensagem-busca" aria-live="polite"></p>
+        <section class="topo-pagina mb-4" aria-labelledby="titulo-pagina">
+            <p class="meta mb-1">Famílias</p>
+            <h1 id="titulo-pagina">As famílias de Mystic Falls</h1>
+            <p class="lead mb-0">As cinco famílias que fundaram a cidade e guardam o segredo dos vampiros, e as outras cinco linhagens que cruzam a história delas.</p>
+        </section>
 
         <div id="estado"></div>
 
-        <ul id="lista" class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3 list-unstyled"></ul>
+        <!-- a família com mais membros, montada pelo familias.js -->
+        <section class="secao-pagina" aria-labelledby="titulo-destaque">
+            <h2 id="titulo-destaque" class="h3 mb-3">Em destaque</h2>
+            <div id="destaque"></div>
+        </section>
+
+        <section class="secao-pagina" aria-labelledby="titulo-todas">
+            <h2 id="titulo-todas" class="h3 mb-3">Todas as famílias</h2>
+
+            <form id="form-busca" role="search">
+                <label for="campo-busca" class="form-label">Buscar família pelo nome</label>
+                <input type="search" id="campo-busca" class="form-control" autocomplete="off">
+            </form>
+
+            <p id="mensagem-busca" aria-live="polite"></p>
+
+            <ul id="lista" class="row row-cols-2 row-cols-md-3 row-cols-lg-5 g-3 list-unstyled"></ul>
+        </section>
 
     </main>
 

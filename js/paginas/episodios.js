@@ -83,13 +83,6 @@ function nomeTemporadaEpisodio(urlTemporada){
 }
 
 
-// 4.91 → '4,91 milhões'; o replace troca o ponto decimal pela vírgula
-function textoAudienciaEpisodio(milhoes){
-
-    return `${String(milhoes).replace('.', ',')} milhões`;
-}
-
-
 // o episódio com a maior audiência (usViewers); episódios sem audiência ficam de fora
 function episodioMaisAssistido(lista){
 
@@ -136,7 +129,7 @@ function mostrarDestaqueEpisodio(episodio){
 
     const dados = document.createElement('p');
     dados.className = 'text-body-secondary mb-1';
-    dados.textContent = `${formatarData(episodio.airDate)} · ${textoAudienciaEpisodio(episodio.usViewers)} de espectadores · Direção de ${episodio.directedBy}`;
+    dados.textContent = `${formatarData(episodio.airDate)} · ${formatarAudiencia(episodio.usViewers)} de espectadores · Direção de ${episodio.directedBy}`;
 
     const resumo = document.createElement('p');
     resumo.className = 'mb-2';
@@ -289,7 +282,7 @@ function montarDetalhesEpisodio(episodio){
     info.appendChild(criarLinhaDados([
         ['Direção', episodio.directedBy],
         ['Roteiro', episodio.writtenBy],
-        ['Audiência nos EUA', textoAudienciaEpisodio(episodio.usViewers)],
+        ['Audiência nos EUA', formatarAudiencia(episodio.usViewers)],
         ['Duração', `${episodio.runtime} min`],
         ['Código de produção', episodio.productionCode]
     ]));

@@ -51,23 +51,6 @@ window.onload = async function(){
 };
 
 
-// lista da API → objeto URL → nome; lista null (a API não respondeu) → null
-function criarMapaDeNomes(lista){
-
-    if (lista === null){
-        return null;
-    }
-
-    const mapa = {};
-
-    for (let item of lista){
-        mapa[item.url] = item.name;
-    }
-
-    return mapa;
-}
-
-
 // etiquetas do personagem: as espécies com contorno e a família com fundo
 // dentro de <span>, porque nos cards elas ficam dentro do <button> do criarCard
 function criarEtiquetasPersonagem(personagem){
