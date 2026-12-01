@@ -39,7 +39,7 @@ Os desafios do enunciado continuam os mesmos: buscar todas as páginas (RF03), r
 - **Cards com o resumo:** foto (ou pôster), nome e um ou dois dados de cada item.
 - **Modal com todos os dados** ao clicar num card, com as relações em nomes ("Humano, Doppelgänger, Vampiro" em vez de URLs).
 - **Busca por nome enquanto se digita**, sem diferenciar maiúsculas nem acentos ("elena" acha "Elena", "hibrido" acha "Híbrido"), com aviso quando nada é encontrado.
-- **Cache no `localStorage`:** depois da primeira visita, as páginas abrem sem nenhuma requisição à API. O botão **Limpar dados salvos**, no rodapé, apaga esse cache.
+- **Cache no `localStorage`:** depois da primeira visita, as páginas abrem sem nenhuma requisição à API, inclusive sem internet. O botão **Limpar dados salvos**, no rodapé, apaga esse cache.
 - **Modo claro e modo escuro:** a primeira visita segue o tema do sistema, e o botão no menu troca e guarda a escolha.
 - **Aviso de erro** com o botão "Tentar novamente" quando a API não responde.
 - Quando a foto de um personagem não existe ou não carrega, aparecem as **iniciais** do nome no lugar dela.
@@ -52,7 +52,7 @@ Os desafios do enunciado continuam os mesmos: buscar todas as páginas (RF03), r
 | RF02 Uma página por recurso | `pages/`, com o menu ligando todas |
 | RF03 Lista inicial completa | `buscarTodos` em `js/api.js` segue o `next` até a última página |
 | RF04 Informações resumidas | Cards de `criarCard` em `js/ui.js` |
-| RF05 Detalhes em modal do Bootstrap | `abrirModal` e `preencherModal` em `js/ui.js`, montados por cada página |
+| RF05 Detalhes em modal do Bootstrap | `abrirModal` e `criarNavegacaoModal` em `js/ui.js`, com o conteúdo montado por cada página |
 | RF06 Busca por nome | `configurarBusca` em `js/busca.js` |
 | RF07 Resultado vazio | `Nenhum resultado para "..."` em `js/busca.js` |
 | RN01 Dados no `localStorage` em JSON | `salvarCache` em `js/cache.js` |
@@ -73,15 +73,17 @@ Só o `js/api.js` chama `fetch`. Toda requisição passa por `buscarComCache(url
 3. se não achar, faz o `fetch`, guarda a resposta com `JSON.stringify` (RN01) e devolve os dados;
 4. se a API não responder, devolve `null`, e a página mostra o aviso de erro.
 
+Cada resposta é guardada junto com a versão do cache (`VERSAO_CACHE`, em `js/cache.js`), e o cache vale sem prazo. Quando os dados da API mudam (como as fotos que chegaram depois de 24/11), a dupla troca esse número. As respostas guardadas com outra versão contam como ausentes, então quem já visitou o site recebe os dados novos na próxima visita.
+
 `buscarTodos(recurso)` chama `buscarComCache` página por página, seguindo o campo `next` até ele vir `null` (RF03). Como cada página da API fica guardada separadamente, a página inicial e as páginas de recurso aproveitam o mesmo cache: abrir Episódios na primeira vez faz 18 requisições de episódios e 1 de temporadas, e recarregar não faz nenhuma.
 
 O botão **Limpar dados salvos** apaga só as chaves que começam com o endereço da API, então a escolha do tema continua guardada.
 
 ### Relações em nomes
 
-As relações chegam como URL. Para transformar `.../species/2` em "Vampiro", `buscarRelacionados(urls)` descobre o recurso pela URL, busca a lista inteira dele com `buscarTodos` (que, depois da primeira vez, sai do cache) e procura cada URL nessa lista. Assim, abrir vários modais seguidos não gera requisições novas.
+As relações chegam como URL. Para mostrar "Vampiro" no lugar de `.../species/2`, cada página busca com `buscarTodos`, na própria carga, as outras listas de que precisa: Personagens busca as espécies e as famílias; Episódios, as temporadas; Temporadas, os episódios; Espécies e Famílias, os personagens. São as mesmas chaves de cache das outras páginas, então depois da primeira vez tudo sai do `localStorage`.
 
-O modal abre na hora, com um indicador de carregamento só nos campos que dependem de outra lista, e é preenchido quando os nomes chegam. Se a pessoa fechar o modal ou abrir outro item antes disso, o resultado antigo é descartado.
+Com as listas na memória, `criarMapaDeNomes` monta um objeto URL → nome, e `filtrarPorUrls` acha os itens de uma lista de URLs (os membros de uma família, por exemplo). Por isso o modal abre completo, sem indicador de carregamento, e abrir vários modais seguidos não gera requisições. Em Temporadas, Espécies e Famílias, se a lista de apoio não chegar, os cards aparecem mesmo assim, e o aviso de erro fica no lugar do que depende dela.
 
 ### Busca sem acento
 
@@ -100,9 +102,12 @@ Cada página só diz o que mostrar; o desenho fica no `ui.js`:
 - `mostrarCarregando`, `esconderCarregando` e `mostrarErro`: o estado da lista (indicador, aviso e botão "Tentar novamente");
 - `mostrarLista` e `criarCard`: a grade de cards, cada um um `<button>` alcançável pelo teclado;
 - `criarIniciais`: as iniciais no lugar da foto ("EM" para Elijah Mikaelson);
-- `abrirModal` e `preencherModal`: um modal do Bootstrap só, criado na primeira abertura e reaproveitado;
-- `criarFotoDetalhe`, `criarDetalhesComFoto`, `criarListaDetalhes` e `criarListaDeNomes`: o conteúdo do modal;
-- `formatarData`: as datas da API ("2009-09-10") no formato brasileiro.
+- `abrirModal`: um modal do Bootstrap só, criado na primeira abertura e reaproveitado; com o modal aberto, só troca o conteúdo;
+- `criarFotoDetalhe`, `criarDetalhesComFoto`, `criarLinhaDados` e `criarListaDeNomes`: o conteúdo do modal;
+- `criarNavegacaoModal`: o anterior e o próximo no rodapé do modal, seguindo a lista que está na tela;
+- `criarMapaDeNomes` e `filtrarPorUrls`: as relações em nomes, com as listas já na memória;
+- `criarRosto`, `criarFileiraRostos`, `criarEtiquetas` e `criarItemPersonagem`: os personagens nos cards e nos modais de Espécies e Famílias;
+- `formatarData` e `formatarAudiencia`: as datas da API ("2009-09-10") no formato brasileiro e a audiência em milhões ("4,91 milhões", "1,4 milhão").
 
 ### Páginas
 
@@ -110,9 +115,9 @@ Cada página só diz o que mostrar; o desenho fica no `ui.js`:
 |---|---|---|
 | Personagens | Foto, nome e ator | Ator, espécies, família, número de episódios e descrição |
 | Episódios | Título, temporada, número e data (sem imagem) | Cena do episódio, direção, roteiro, audiência, duração e resumo |
-| Temporadas | Pôster, período e número de episódios | Datas e a lista numerada dos episódios |
-| Espécies | Nome e número de personagens | Descrição e personagens |
-| Famílias | Nome, selo "Fundadora" e número de personagens | Se é fundadora de Mystic Falls, descrição e personagens |
+| Temporadas | Pôster, período, número de episódios e a audiência média com a barra | Pôster, estreia, final, audiência média, episódio mais visto e a lista numerada dos episódios |
+| Espécies | Nome, número de personagens, até 4 rostos e o começo da descrição | Descrição e todos os personagens, cada um com as outras espécies dele |
+| Famílias | Brasão, nome, selo "Fundadora" e número de membros | Brasão, descrição, se é fundadora de Mystic Falls e os membros com as espécies |
 
 ## Estrutura
 

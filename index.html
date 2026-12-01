@@ -101,14 +101,22 @@
                 </div>
             </article>
 
-            <article class="post row g-4 align-items-center">
-                <figure class="col-md-5 post-midia" id="midia-seasons"></figure>
-                <div class="col-md-7">
-                    <p class="meta mb-1">Temporadas</p>
-                    <h2 class="h3">Um vilão por temporada</h2>
-                    <p>Katherine, Klaus, Silas, Kai e, no fim, as sereias. Cada temporada tem pôster, período de exibição e a lista dos episódios, em ordem.</p>
-                    <a class="mais" href="pages/temporadas.html">Ver as temporadas →</a>
+            <!-- post de Temporadas com a largura toda: o texto em cima e, embaixo, a faixa com os pôsteres das
+                 oito temporadas, que rola para os lados; o inicio.js preenche a lista com a resposta de /seasons -->
+            <article class="post post-faixa">
+                <div class="post-faixa-cab">
+                    <div>
+                        <p class="meta mb-1">Temporadas</p>
+                        <h2 id="titulo-temporadas" class="h3">Um vilão por temporada</h2>
+                        <p>Katherine, Klaus, Silas, Kai e, no fim, as sereias. Cada temporada tem pôster, período de exibição e a lista dos episódios, em ordem.</p>
+                        <a class="mais" href="pages/temporadas.html">Ver as temporadas →</a>
+                    </div>
+                    <div class="faixa-setas">
+                        <button id="faixa-anterior" class="btn btn-outline-primary" type="button" aria-label="Temporadas anteriores" aria-controls="faixa-temporadas" aria-disabled="true">←</button>
+                        <button id="faixa-proxima" class="btn btn-outline-primary" type="button" aria-label="Próximas temporadas" aria-controls="faixa-temporadas" aria-disabled="true">→</button>
+                    </div>
                 </div>
+                <ul id="faixa-temporadas" class="faixa list-unstyled mb-0" aria-labelledby="titulo-temporadas"></ul>
             </article>
 
             <article class="post row g-4 align-items-center">

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- pages/especies.html: página de espécies. Esqueleto: Liliane (PR L1). Dono da página: Alexandre (PR A2). -->
+<!-- pages/especies.html: página de espécies em formato de blog (topo, personagens com mais de uma espécie e grade com os rostos). Esqueleto e visual de blog: Liliane. -->
 <!-- o data-bs-theme="dark" é a reserva para quando o JavaScript não roda; o tema.js sobrescreve -->
 <html lang="pt-BR" data-bs-theme="dark">
 <head>
@@ -19,20 +19,35 @@
         <nav id="menu" class="navbar navbar-expand-lg" aria-label="Menu principal"></nav>
     </header>
 
-    <main class="container py-4">
+    <!-- hover-seta: o hover com seta dos cards (style.css), o mesmo de Personagens e de Episódios -->
+    <main class="container py-4 hover-seta">
 
-        <h1>Espécies</h1>
-
-        <form id="form-busca" role="search">
-            <label for="campo-busca" class="form-label">Buscar espécie pelo nome</label>
-            <input type="search" id="campo-busca" class="form-control" autocomplete="off">
-        </form>
-
-        <p id="mensagem-busca" aria-live="polite"></p>
+        <section class="topo-pagina mb-4" aria-labelledby="titulo-pagina">
+            <p class="meta mb-1">Espécies</p>
+            <h1 id="titulo-pagina">Mais que vampiros</h1>
+            <p class="lead mb-0">Humanos, vampiros, Originais, lobisomens, híbridos, bruxas, hereges, doppelgängers e imortais. Em Mystic Falls, muita gente é mais de uma coisa ao mesmo tempo.</p>
+        </section>
 
         <div id="estado"></div>
 
-        <ul id="lista" class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3 list-unstyled"></ul>
+        <!-- os personagens com mais de uma espécie, um de cada combinação, montados pelo especies.js -->
+        <section class="secao-pagina" aria-labelledby="titulo-destaque">
+            <h2 id="titulo-destaque" class="h3 mb-3">Mais de uma espécie</h2>
+            <div id="destaque"></div>
+        </section>
+
+        <section class="secao-pagina" aria-labelledby="titulo-todas">
+            <h2 id="titulo-todas" class="h3 mb-3">Todas as espécies</h2>
+
+            <form id="form-busca" role="search">
+                <label for="campo-busca" class="form-label">Buscar espécie pelo nome</label>
+                <input type="search" id="campo-busca" class="form-control" autocomplete="off">
+            </form>
+
+            <p id="mensagem-busca" aria-live="polite"></p>
+
+            <ul id="lista" class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-3 list-unstyled"></ul>
+        </section>
 
     </main>
 

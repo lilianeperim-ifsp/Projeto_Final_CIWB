@@ -4,6 +4,10 @@
 // início das chaves que pertencem ao cache da API
 const PREFIXO_CACHE = 'https://tvd-api.vercel.app/api';
 
+// versão do cache: troque o número quando os dados da API mudarem (como as fotos novas de 24/11);
+// respostas guardadas com outra versão contam como ausentes, e a página busca de novo na API
+const VERSAO_CACHE = 2;
+
 
 function lerCache(chave){
 
@@ -12,7 +16,17 @@ function lerCache(chave){
     // se a string guardada estiver corrompida ou o localStorage estiver bloqueado,
     // trata como se não houvesse cache e busca de novo na API
     try{
-        return JSON.parse(localStorage.getItem(chave));
+
+        const registro = JSON.parse(localStorage.getItem(chave));
+
+        // sem registro, de outra versão ou no formato antigo (sem a versão): busca de novo,
+        // e o salvarCache grava por cima com a versão atual
+        if (registro === null || registro.versao !== VERSAO_CACHE){
+            return null;
+        }
+
+        // da versão atual: vale sem prazo, sem consultar a API (RN02)
+        return registro.dados;
     }
     catch (erro){
         console.log(`Cache inválido em ${chave}`);
@@ -23,10 +37,16 @@ function lerCache(chave){
 
 function salvarCache(chave, dados){
 
+    // guarda os dados junto com a versão do cache, para o lerCache saber se ainda valem
+    const registro = {
+        versao: VERSAO_CACHE,
+        dados: dados
+    };
+
     // converte o objeto JS para JSON string antes de guardar (RN01)
     // se não couber, a página segue com os dados, que só não ficam guardados
     try{
-        localStorage.setItem(chave, JSON.stringify(dados));
+        localStorage.setItem(chave, JSON.stringify(registro));
     }
     catch (erro){
         console.log(`Não foi possível guardar ${chave} no cache`);
