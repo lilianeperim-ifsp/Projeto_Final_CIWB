@@ -225,14 +225,14 @@ function criarDadosPersonagem(personagem){
         familia = familiasPorUrl[personagem.family];
     }
 
-    // 'Episódios: 171   Família: Salvatore', montada pelo criarLinhaDados do ui.js
+    // 'Episódios: 171   Família: Salvatore', montada pelo criarLinhaDados do componentes/ficha.js
     return criarLinhaDados([['Episódios', episodios], ['Família', familia]]);
 }
 
 
 // rodapé do modal com o personagem anterior e o próximo da lista que está na tela
 // (aberto pelos destaques com a busca escondendo o personagem, segue a lista inteira);
-// os botões são montados pelo criarNavegacaoModal do ui.js, o mesmo de Episódios
+// os botões são montados pelo criarNavegacaoModal do componentes/navegacao-modal.js, o mesmo de Episódios
 function criarNavegacaoPersonagem(personagem){
 
     let lista = listaMostrada;

@@ -219,7 +219,7 @@ function criarBarraAudiencia(media){
 
 
 // card com o pôster 2:3: nome, período, número de episódios e a média com a barra (RF04)
-// formatarPeriodoTemporada e textoEpisodiosTemporada vêm do ui.js, as mesmas da faixa da inicial
+// formatarPeriodoTemporada e textoEpisodiosTemporada vêm do utils/formatar.js, as mesmas da faixa da inicial
 function montarCardTemporada(temporada){
 
     const linhas = [

@@ -348,7 +348,7 @@ html {
     color: var(--tvd-texto-secundario);
 }
 
-/* card de recurso: o <button> do ui.js que envolve o .card */
+/* card de recurso: o <button> do componentes/card.js que envolve o .card */
 .card-recurso {
     display: block;
     width: 100%;

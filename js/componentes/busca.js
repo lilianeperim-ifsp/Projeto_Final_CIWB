@@ -1,37 +1,5 @@
-// js/busca.js: busca por nome em todas as páginas (RF06 e RF07). Dono: Alexandre (PR A2).
-// filtra a lista que já está na memória, sem nova requisição à API (RN02)
-
-
-// deixa o texto pronto para comparar: sem acento, minúsculo e sem espaços nas pontas
-function normalizarTexto(texto){
-
-    // normalize('NFD') separa a letra do acento ('ä' vira 'a' + trema)
-    // a faixa \u0300-\u036f (Combining Diacritical Marks) tem os acentos soltos, e o replace apaga todos
-    return texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
-}
-
-
-// devolve só os itens cujo campo ('name' ou 'title') contém o termo
-function filtrarPorNome(itens, termo, campo){
-
-    const termoNormalizado = normalizarTexto(termo);
-
-    // campo vazio mostra a lista inteira
-    if (termoNormalizado === ''){
-        return itens;
-    }
-
-    const encontrados = [];
-
-    for (let item of itens){
-
-        if (normalizarTexto(item[campo]).includes(termoNormalizado)){
-            encontrados.push(item);
-        }
-    }
-
-    return encontrados;
-}
+// js/componentes/busca.js: o campo de busca de cada página e a mensagem do resultado (RF06 e RF07). Veio do busca.js.
+// Dono: Alexandre (PR A2). Usa o filtrarPorNome do utils/filtro.js.
 
 
 // o Enter no campo de busca não recarrega a página, nem enquanto a lista carrega nem depois de um erro

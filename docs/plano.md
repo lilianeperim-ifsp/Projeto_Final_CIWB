@@ -150,6 +150,8 @@ Projeto_Final_CIWB/
 └── README.md                   reescrito no fim (descrição, como rodar, links, dupla)
 ```
 
+> **Acréscimo de 2026-12-01 (modularização):** com o site pronto, a dupla dividiu o JavaScript em pastas no estilo de componentes do React, sem mudar nenhuma função. `cache.js`, `api.js` e `tema.js` foram para `js/servicos/`; o `ui.js` e o `busca.js` viraram `js/utils/` (`formatar.js`, `filtro.js`, `relacoes.js`) e `js/componentes/` (`estado.js`, `card.js`, `iniciais.js`, `modal.js`, `ficha.js`, `navegacao-modal.js`, `personagem.js`, `busca.js`); o `layout.js` virou `componentes/layout.js`, `menu.js` e `rodape.js`. Continua sem `import`/`export` (D3): cada arquivo entra num `<script src>` comum, na ordem das dependências. A árvore atual está no README.
+
 **O que mudou e por quê:**
 - **`.gitignore` adicionado:** tira do Git o `settings.local.json` pessoal de cada um.
 - **`css/paginas/` fica só como regra, não como pasta:** com cards e modal genéricos, nenhuma página deve precisar de estilo próprio.
