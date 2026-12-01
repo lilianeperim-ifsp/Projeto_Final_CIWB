@@ -139,42 +139,6 @@ function temporadaMaisAssistida(){
 }
 
 
-// '2009-09-10' e '2010-05-13' → '2009–2010'; se começa e termina no mesmo ano, só '2009'
-function formatarPeriodoTemporada(inicio, fim){
-
-    if (!inicio){
-        return 'Período não informado';
-    }
-
-    const anoInicio = inicio.split('-')[0];
-
-    if (!fim){
-        return anoInicio;
-    }
-
-    const anoFim = fim.split('-')[0];
-
-    if (anoInicio === anoFim){
-        return anoInicio;
-    }
-    else{
-        return `${anoInicio}–${anoFim}`;
-    }
-}
-
-
-// '22 episódios', ou '1 episódio'
-function textoEpisodiosTemporada(quantidade){
-
-    if (quantidade === 1){
-        return '1 episódio';
-    }
-    else{
-        return `${quantidade} episódios`;
-    }
-}
-
-
 // destaque: o pôster à esquerda e, à direita, o período, a média, o episódio mais visto e o botão que abre o modal;
 // o artigo inteiro é clicável, como os destaques de Personagens e de Episódios
 function mostrarDestaqueTemporada(temporada){
@@ -255,6 +219,7 @@ function criarBarraAudiencia(media){
 
 
 // card com o pôster 2:3: nome, período, número de episódios e a média com a barra (RF04)
+// formatarPeriodoTemporada e textoEpisodiosTemporada vêm do ui.js, as mesmas da faixa da inicial
 function montarCardTemporada(temporada){
 
     const linhas = [
