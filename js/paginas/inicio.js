@@ -153,8 +153,9 @@ function montarFaixaTemporadas(temporadas){
         link.className = 'faixa-item';
         link.href = 'pages/temporadas.html';
 
-        // pôster ou, se faltar ou não carregar, as iniciais (D5)
-        const poster = criarFotoDetalhe(temporada.image, `Pôster da ${temporada.name}`, temporada.name);
+        // pôster ou, se faltar ou não carregar, as iniciais (D5);
+        // alt vazio: o nome da temporada já está escrito no link, e o leitor de tela não o repete
+        const poster = criarFotoDetalhe(temporada.image, '', temporada.name);
 
         const nome = document.createElement('span');
         nome.className = 'faixa-nome';
@@ -190,12 +191,21 @@ function montarFaixaTemporadas(temporadas){
 function configurarSetasFaixa(){
 
     const faixa = document.querySelector('#faixa-temporadas');
+    const botAnterior = document.querySelector('#faixa-anterior');
+    const botProxima = document.querySelector('#faixa-proxima');
 
-    document.querySelector('#faixa-anterior').onclick = function(){
+    // seta desligada (aria-disabled) não faz nada
+    botAnterior.onclick = function(){
+        if (botAnterior.getAttribute('aria-disabled') === 'true'){
+            return;
+        }
         faixa.scrollBy({ left: -faixa.clientWidth });
     };
 
-    document.querySelector('#faixa-proxima').onclick = function(){
+    botProxima.onclick = function(){
+        if (botProxima.getAttribute('aria-disabled') === 'true'){
+            return;
+        }
         faixa.scrollBy({ left: faixa.clientWidth });
     };
 
@@ -206,11 +216,16 @@ function configurarSetasFaixa(){
 
 
 // desliga a seta do começo quando a faixa está no início, e a do fim quando chegou ao último pôster;
-// a folga de 2px cobre o arredondamento da rolagem em telas com zoom
+// a folga de 2px cobre o arredondamento da rolagem em telas com zoom.
+// Usa aria-disabled em vez de disabled: um botão disabled perde o foco, e quem usa o teclado
+// ficaria sem saber onde está depois de chegar à ponta da faixa
 function atualizarSetasFaixa(){
 
     const faixa = document.querySelector('#faixa-temporadas');
 
-    document.querySelector('#faixa-anterior').disabled = faixa.scrollLeft <= 2;
-    document.querySelector('#faixa-proxima').disabled = faixa.scrollLeft + faixa.clientWidth >= faixa.scrollWidth - 2;
+    const noComeco = faixa.scrollLeft <= 2;
+    const noFim = faixa.scrollLeft + faixa.clientWidth >= faixa.scrollWidth - 2;
+
+    document.querySelector('#faixa-anterior').setAttribute('aria-disabled', String(noComeco));
+    document.querySelector('#faixa-proxima').setAttribute('aria-disabled', String(noFim));
 }

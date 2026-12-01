@@ -332,7 +332,7 @@ html {
     --bs-btn-active-color: var(--tvd-superficie);
     --bs-btn-active-bg: var(--tvd-link);
     --bs-btn-active-border-color: var(--tvd-link);
-    /* desligado (as setas da faixa nas pontas): o dourado com a transparência do Bootstrap, em vez do azul */
+    /* desligado (as setas da faixa nas pontas, com aria-disabled): o dourado com a transparência do Bootstrap, em vez do azul */
     --bs-btn-disabled-color: var(--tvd-link);
     --bs-btn-disabled-border-color: var(--tvd-link);
 }
@@ -710,6 +710,16 @@ html {
 .faixa-setas {
     display: flex;
     gap: .5rem;
+}
+
+/* seta na ponta da faixa: aria-disabled em vez de disabled, para o foco do teclado continuar no botão.
+   Fica com a cara do botão desligado do Bootstrap, e o hover não muda a cor */
+.faixa-setas .btn[aria-disabled="true"] {
+    color: var(--bs-btn-disabled-color);
+    background-color: var(--bs-btn-disabled-bg);
+    border-color: var(--bs-btn-disabled-border-color);
+    opacity: var(--bs-btn-disabled-opacity);
+    cursor: default;
 }
 
 @media (min-width: 768px) {
