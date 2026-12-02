@@ -1,0 +1,12 @@
+/* css/componentes/iniciais.css: iniciais no lugar da foto (js/componentes/iniciais.js). Veio do style.css (Liliane). */
+
+/* iniciais no lugar da foto (D5): vinho cheio com as letras claras */
+.iniciais {
+    display: grid;
+    place-items: center;
+    background-color: var(--tvd-destaque);
+    color: var(--tvd-texto-destaque);
+    font-family: var(--tvd-fonte-titulo);
+    font-weight: 700;
+    letter-spacing: .05em;
+}

@@ -1,0 +1,23 @@
+/* css/componentes/modal.css: foto, pôster e cena dentro do modal (js/componentes/modal.js). Veio do style.css (Liliane). */
+
+/* modal (.modal-lg no desktop): foto ou iniciais com 200px em 4:5 */
+.modal .foto-detalhe,
+.modal .iniciais {
+    width: 200px;
+    max-width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: var(--bs-border-radius);
+    font-size: 3rem;
+}
+
+/* pôster de temporada no modal: sempre 2:3, como no card */
+.modal .foto-detalhe.poster {
+    aspect-ratio: 2 / 3;
+}
+
+/* cena do episódio no modal: paisagem de 250×140 da TVMaze, no tamanho original */
+.modal .foto-detalhe.cena {
+    width: 250px;
+    aspect-ratio: 25 / 14;
+}

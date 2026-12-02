@@ -1,4 +1,4 @@
-// js/tema.js: aplica o modo claro ou escuro no <head>, antes de a página aparecer (D7). Dona: Liliane (PR L1).
+// js/servicos/tema.js: aplica o modo claro ou escuro no <head>, antes de a página aparecer (D7). Dona: Liliane (PR L1).
 // Este arquivo é carregado no <head>, sem defer, antes dos outros scripts. Por isso usa o localStorage
 // direto: o cache.js ainda não foi carregado quando ele roda.
 

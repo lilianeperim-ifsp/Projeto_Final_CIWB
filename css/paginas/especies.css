@@ -1,0 +1,15 @@
+/* css/paginas/especies.css: só de Espécies: as combinações em destaque. Veio do style.css (Liliane). */
+
+/* destaque de Espécies: cada personagem numa caixa, como os destaques das outras páginas */
+.combinacoes .membro {
+    height: 100%;
+    padding: .75rem;
+    border: 1px solid var(--tvd-borda);
+    border-radius: var(--bs-border-radius-lg);
+    background-color: var(--tvd-superficie);
+}
+
+.combinacoes .membro .rosto {
+    width: 3rem;
+    height: 3rem;
+}
