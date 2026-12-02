@@ -187,7 +187,7 @@ function montarFaixaTemporadas(temporadas){
 }
 
 
-// as setas rolam a faixa a largura visível, que é um grupo de 4 temporadas (2 no celular);
+// as setas rolam a faixa a largura visível, que é um grupo de 4 temporadas (2 abaixo de 768px);
 // o encaixe do CSS (scroll-snap) para no primeiro pôster do grupo; no celular, o dedo já basta
 // a rolagem suave vem do CSS (scroll-behavior), que a desliga quando o sistema pede menos movimento
 function configurarSetasFaixa(){
