@@ -229,7 +229,23 @@
     }
 }
 
-/* faixa: rola para os lados e para no começo de cada pôster; no celular, rola com o dedo.
+/* o post (texto, setas e faixa) fica no máximo da largura dos pôsteres que aparecem juntos (2, e 4 a partir de 768px),
+   cada um com até 210px, a largura da imagem da API (maior que isso ela fica ampliada e borrada), e centralizado na página.
+   Cada item é o pôster + .5rem de recuo de cada lado + 1px de borda de cada lado; entre eles, gaps de 1rem;
+   em volta da faixa, .25rem de cada lado */
+.post-faixa {
+    width: 100%;
+    max-width: calc(2 * (210px + 1rem + 2px) + 1rem + .5rem);
+    margin-inline: auto;
+}
+
+@media (min-width: 768px) {
+    .post-faixa {
+        max-width: calc(4 * (210px + 1rem + 2px) + 3rem + .5rem);
+    }
+}
+
+/* faixa: rola para os lados de grupo em grupo (4 temporadas por vez, 2 abaixo de 768px); no celular, rola com o dedo.
    O espaço em volta deixa o anel de foco do teclado aparecer inteiro, e o de baixo afasta a barra de rolagem;
    o scroll-padding faz o encaixe contar esse espaço, para a faixa começar com a rolagem em 0 */
 .faixa {
@@ -243,9 +259,30 @@
     scrollbar-color: var(--tvd-borda) transparent;
 }
 
+/* abaixo de 768px, 2 pôsteres dividem a largura (menos o 1rem do gap entre eles);
+   o encaixe fica só no primeiro de cada par, então o dedo e as setas param sempre no começo de um grupo */
 .faixa li {
-    flex: 0 0 10rem;
+    flex: 0 0 calc((100% - 1rem) / 2);
+}
+
+.faixa li:nth-child(2n + 1) {
     scroll-snap-align: start;
+    scroll-snap-stop: always;
+}
+
+/* a partir de 768px, 4 pôsteres dividem a largura (menos os 3 gaps): T1 a T4 e depois T5 a T8 */
+@media (min-width: 768px) {
+    .faixa li {
+        flex-basis: calc((100% - 3rem) / 4);
+    }
+
+    .faixa li:nth-child(2n + 1) {
+        scroll-snap-align: none;
+    }
+
+    .faixa li:nth-child(4n + 1) {
+        scroll-snap-align: start;
+    }
 }
 
 /* cada pôster é um link para Temporadas; no hover e no foco, a borda fica dourada como nos atalhos */
@@ -282,6 +319,13 @@
 .faixa-nome {
     font-family: var(--tvd-fonte-titulo);
     font-weight: 700;
+}
+
+/* abaixo de 375px, o pôster tem uns 110px, e "Temporada 1" em Cinzel não cabe numa linha */
+@media (max-width: 374.98px) {
+    .faixa-nome {
+        font-size: .875rem;
+    }
 }
 
 .faixa-dados {
