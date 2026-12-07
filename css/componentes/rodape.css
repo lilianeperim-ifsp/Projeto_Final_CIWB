@@ -5,3 +5,17 @@
     border-top: 1px solid var(--tvd-borda);
     color: var(--tvd-texto-secundario);
 }
+
+/* nome do site, com a mesma fonte da marca do menu */
+.rodape-nome {
+    color: var(--tvd-texto);
+    font-family: var(--tvd-fonte-titulo);
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+/* botões do GitHub em formato de pílula */
+.rodape-github .btn {
+    --bs-btn-padding-x: 1rem;
+    --bs-btn-border-radius: 50rem;
+}

@@ -125,9 +125,9 @@ function montarMidiaPost(recurso, item){
     }
 
     // o criarFotoDetalhe do componentes/ficha.js já troca a foto pelas iniciais quando ela falta ou não carrega (D5)
-    const foto = criarFotoDetalhe(item.image, alt, nome);
+    const foto = criarFotoDetalhe(imagemOriginal(item.image), alt, nome);
 
-    // a foto é em pé ('vertical'); a cena do episódio é deitada e pequena ('cena')
+    // a foto é em pé ('vertical'); a cena do episódio é deitada ('cena')
     // sem imagem, o que volta são as iniciais, que já têm o tamanho certo no css/paginas/inicio.css
     if (item.image !== null){
         foto.classList.add('post-foto');
@@ -136,6 +136,18 @@ function montarMidiaPost(recurso, item){
 
     figura.innerHTML = '';
     figura.appendChild(foto);
+}
+
+
+// a API traz o link da miniatura do TVmaze (.../medium_portrait/0/1494.jpg), que fica borrada nos posts;
+// trocando a pasta do tamanho, o link passa a ser o da mesma imagem no tamanho original
+function imagemOriginal(imagem){
+
+    if (imagem === null){
+        return null;
+    }
+
+    return imagem.replace(/medium_(portrait|landscape)/, 'original_untouched');
 }
 
 
