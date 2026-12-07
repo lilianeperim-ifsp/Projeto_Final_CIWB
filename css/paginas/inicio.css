@@ -151,7 +151,7 @@
     text-align: center;
 }
 
-/* imagem deitada em 4:3; foto e pôster (em pé) aparecem inteiros, com 280px de altura */
+/* imagem deitada em 4:3, com a largura toda da coluna */
 .post-foto {
     display: block;
     width: 100%;
@@ -160,16 +160,24 @@
     border-radius: var(--bs-border-radius-lg);
 }
 
+/* a foto da Elena é em pé e pequena (300px de largura): com 2/3 da coluna em 8:9, ela fica com a mesma altura
+   das imagens em 4:3 sem ampliar demais (2/3 x 9/8 = 3/4); o corte deixa o rosto inteiro */
 .post-foto.vertical {
-    width: auto;
-    max-width: 100%;
-    height: 280px;
-    aspect-ratio: auto;
+    width: calc(100% * 2 / 3);
+    aspect-ratio: 8 / 9;
+    object-position: center 20%;
 }
 
-/* a cena do episódio tem 250px de largura na API; maior que isso fica borrada */
+/* com a imagem ao lado do texto, a foto encosta na direita, alinhada com a cena do Pilot */
+@media (min-width: 768px) {
+    .post-foto.vertical {
+        align-self: flex-end;
+    }
+}
+
+/* na cena do Pilot, a Elena está à esquerda; o corte em 4:3 tira só o lado direito */
 .post-foto.cena {
-    max-width: 375px;
+    object-position: left;
 }
 
 /* sem foto na API: as iniciais ocupam o lugar da imagem (D5) */
